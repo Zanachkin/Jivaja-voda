@@ -335,6 +335,11 @@ body {
   color: var(--color-blue);
 }
 
+/* кнопка «Связаться» в шапке — шрифт как у пунктов меню (десктоп; на SM .header__nav скрыта) */
+.header__nav .btn--beige {
+  font-size: 1.125rem; /* 18px — как .header__link */
+}
+
 .header__link--active {
   color: var(--color-blue);
   text-decoration: underline;
