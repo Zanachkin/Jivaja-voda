@@ -1,10 +1,4 @@
-/* ==================================================================================
-   ПРОПОРЦИОНАЛЬНАЯ ВЁРСТКА
-   База: 1 rem = 16px НА МАКЕТЕ. Все размеры в rem масштабируются вместе с экраном.
-   - LG (макет 1920px): default — html font-size = 100vw / 1920 * 16
-   - MD (≤ 1280px): font-size = 100vw / 1280 * 16
-   - SM (≤ 768px): font-size = 100vw / 768 * 16
-   ================================================================================== */
+
 html {
   font-size: calc(100vw / 1920 * 16);
 }
@@ -21,9 +15,6 @@ html {
   }
 }
 
-/* ============================================
-   ПЕРЕМЕННЫЕ
-   ============================================ */
 :root {
   --color-blue: #3578be;
   --color-dark-blue: #002a58;
@@ -40,7 +31,6 @@ html {
   --font-display: 'Kereru', serif;
   --font-body: 'Open Sans', sans-serif;
 
-  /* LG: padding 128px / 320px → 8rem / 20rem */
   --pad-y: 8rem;
   --pad-x: 20rem;
 }
@@ -54,9 +44,6 @@ body {
   line-height: 1.5;
 }
 
-/* ============================================
-   ОБЩИЕ СЕКЦИИ
-   ============================================ */
 .section {
   width: 100%;
   padding: var(--pad-y) var(--pad-x);
@@ -68,19 +55,13 @@ body {
   background-repeat: no-repeat;
 }
 
-/* ============================================
-   ПАРАЛЛАКС ФОНА (секция 2, форма, FAQ, футер)
-   Фон вынесен на ::before, который выше секции на 2×PARALLAX_RANGE.
-   cover на этом боксе гарантирует покрытие без щелей при любых пропорциях.
-   JS двигает ::before через переменную --parallax-bg (см. script.js).
-   ============================================ */
 .section--ask,
 .section--form,
 .section--faq,
 .footer {
   position: relative;
-  isolation: isolate; /* свой контекст наложения, чтобы ::before (z-index:-1) был под контентом, но над фоном секции */
-  overflow: hidden; /* обрезаем выступающие края ::before */
+  isolation: isolate;
+  overflow: hidden;
 }
 
 .section--ask::before,
@@ -91,10 +72,10 @@ body {
   position: absolute;
   left: 0;
   right: 0;
-  top: -10%; /* запас хода параллакса: ±10% высоты секции */
+  top: -10%;
   height: 120%;
   z-index: -1;
-  background-color: var(--color-dark-blue); /* fallback под картинку */
+  background-color: var(--color-dark-blue);
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -104,16 +85,11 @@ body {
 
 .container {
   width: 100%;
-  max-width: 80rem; /* 1280px */
+  max-width: 80rem;
   position: relative;
   z-index: 2;
 }
 
-/* ============================================
-   ПАРАЛЛАКС-ИЕРОГЛИФЫ
-   Подкладываются под контент секций (S3/S4/S6)
-   и движутся с большей скоростью на скролле.
-   ============================================ */
 .parallax-sym {
   position: absolute;
   top: 50%;
@@ -123,35 +99,32 @@ body {
   z-index: 1;
   opacity: 1;
   will-change: transform;
-  height: 40rem; /* фиксируем высоту, чтобы пропорция сохранилась и был запас в overflow */
+  height: 40rem;
   width: auto;
   max-width: none;
 }
 
 .parallax-sym--3 {
-  /* иероглиф справа, 271px от правого края секции */
+
   left: auto;
-  right: 16.9375rem; /* 271px */
-  height: 72rem; /* выше секции — выходит за верх и низ */
+  right: 16.9375rem;
+  height: 72rem;
 }
 
 .parallax-sym--4 {
-  /* иероглиф слева, 320px от левого края секции */
-  left: 20rem; /* 320px */
+
+  left: 20rem;
   right: auto;
   height: 72rem;
 }
 
 .parallax-sym--6 {
-  /* иероглиф наставника справа, сдвинут на 5rem правее (было 590px от правого края) */
+
   left: auto;
-  right: 31.875rem; /* 510px */
-  height: 91.1875rem; /* 1459px — выходит за верх и низ */
+  right: 31.875rem;
+  height: 91.1875rem;
 }
 
-/* ============================================
-   ТИПОГРАФИКА
-   ============================================ */
 .h1,
 .h2,
 .section__title,
@@ -165,7 +138,7 @@ body {
 .section--ask h2 {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 3.5rem; /* 56px */
+  font-size: 3.5rem;
   line-height: 1.14;
   color: var(--color-dark-blue);
 }
@@ -174,7 +147,6 @@ body {
   text-align: center;
 }
 
-/* перенос строки, активный только на SM */
 .br-sm {
   display: none;
 }
@@ -182,33 +154,30 @@ body {
 .h3 {
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: 1.5rem; /* 24px */
+  font-size: 1.5rem;
   line-height: 1.5;
   color: var(--color-dark-blue);
 }
 
 .text-lead {
-  font-family: var(--font-display); /* Kereru — нижний текст секций 3 и 4 */
-  font-size: 1.75rem; /* 28px */
-  line-height: 2rem; /* 32px */
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 2rem;
   color: var(--color-dark-blue);
 }
 
 .text-body {
-  font-size: 1.25rem; /* 20px */
+  font-size: 1.25rem;
   line-height: 1.6;
   color: var(--color-dark-blue);
 }
 
 .text-small {
-  font-size: 1rem; /* 16px */
+  font-size: 1rem;
   line-height: 1.5;
   color: var(--color-dark-blue);
 }
 
-/* ============================================
-   КНОПКИ
-   ============================================ */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -253,10 +222,10 @@ body {
   color: var(--color-dark-blue);
   border: 1px solid var(--color-beige-border);
   border-radius: 1.5rem;
-  height: 2.5rem; /* 40px по макету */
+  height: 2.5rem;
   padding: 0 2rem;
   font-size: 1.25rem;
-  font-weight: 700; /* bold на всех адаптивах */
+  font-weight: 700;
 }
 
 .btn--outline {
@@ -268,9 +237,6 @@ body {
   font-size: 1.5rem;
 }
 
-/* ============================================
-   HEADER + БУРГЕР
-   ============================================ */
 .header {
   width: 100%;
   display: flex;
@@ -284,7 +250,7 @@ body {
 .header__nav {
   display: flex;
   align-items: center;
-  gap: 1.75rem; /* 28px — чтобы умещалось без переноса */
+  gap: 1.75rem;
   flex-wrap: nowrap;
   white-space: nowrap;
 }
@@ -310,14 +276,14 @@ body {
 }
 
 .header__logo.is-rotating {
-  /* мягкий разгон и очень плавное долгое замедление в конце */
+
   animation: logo-spin 1.3s cubic-bezier(0.45, 0, 0.1, 1);
 }
 
 .header__logo-text {
-  font-family: var(--font-display); /* Kereru */
+  font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.75rem; /* 28px */
+  font-size: 1.75rem;
   line-height: 1.14;
   text-align: center;
   color: var(--color-dark-blue);
@@ -326,7 +292,7 @@ body {
 .header__link {
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: 1.125rem; /* 18px */
+  font-size: 1.125rem;
   color: var(--color-dark-blue);
   transition: color 0.2s ease;
 }
@@ -335,9 +301,8 @@ body {
   color: var(--color-blue);
 }
 
-/* кнопка «Связаться» в шапке — шрифт как у пунктов меню (десктоп; на SM .header__nav скрыта) */
 .header__nav .btn--beige {
-  font-size: 1.125rem; /* 18px — как .header__link */
+  font-size: 1.125rem;
 }
 
 .header__link--active {
@@ -347,8 +312,6 @@ body {
   text-decoration-thickness: 0.125rem;
 }
 
-/* Бургер = триграмма Кань ☵ (вода): верх/низ ломаные (две половинки), середина цельная.
-   При открытии морфится в крестик: половинки сходятся в сплошные линии и поворачиваются. */
 .header__burger {
   display: none;
   position: relative;
@@ -361,15 +324,14 @@ body {
   z-index: 100;
 }
 
-/* линии центрированы; смещаются по вертикали (верх/низ) */
 .burger__line {
   position: absolute;
   left: 50%;
   top: 50%;
   width: 2.75rem;
-  height: 0.375rem; /* потолще */
+  height: 0.375rem;
   transition: transform 0.4s ease, opacity 0.3s ease;
-  backface-visibility: hidden; /* стабильнее при повороте */
+  backface-visibility: hidden;
 }
 
 .burger__line--top { transform: translate(-50%, -50%) translateY(-0.8125rem) rotate(0deg); }
@@ -380,7 +342,6 @@ body {
 }
 .burger__line--bot { transform: translate(-50%, -50%) translateY(0.8125rem) rotate(0deg); }
 
-/* половинки ломаных линий: по краям, в середине разрыв */
 .burger__half {
   position: absolute;
   top: 0;
@@ -394,7 +355,6 @@ body {
 .burger__half--l { left: 0; }
 .burger__half--r { right: 0; }
 
-/* открытое меню: крестик */
 .header__burger.is-active .burger__line--top {
   transform: translate(-50%, -50%) translateY(0) rotate(45deg);
 }
@@ -405,17 +365,15 @@ body {
   transform: translate(-50%, -50%) scaleX(0);
   opacity: 0;
 }
-/* половинки сходятся в сплошную линию */
+
 .header__burger.is-active .burger__half--l { transform: translateX(0.2rem); }
 .header__burger.is-active .burger__half--r { transform: translateX(-0.2rem); }
 
-/* Хедер (лого + заголовок + бургер) остаётся над полноэкранным меню */
 .header {
   position: relative;
   z-index: 110;
 }
 
-/* Полноэкранное мобильное меню — раскрывается кругом из бургера (право-верх) */
 .mobile-menu {
   position: fixed;
   inset: 0;
@@ -426,7 +384,7 @@ body {
   justify-content: center;
   align-items: center;
   gap: 2.5rem;
-  padding: 9rem 2rem 3rem; /* сверху место под видимый хедер */
+  padding: 9rem 2rem 3rem;
   clip-path: circle(0% at calc(100% - 4.25rem) 3.25rem);
   visibility: hidden;
   transition: clip-path 0.5s cubic-bezier(0.7, 0, 0.3, 1), visibility 0s linear 0.5s;
@@ -467,7 +425,7 @@ body {
 .mobile-menu__cta {
   align-self: stretch;
   text-align: center;
-  /* соразмерно пунктам меню (2.25rem), иначе текст 1.25rem от .btn--beige выглядит крошечным */
+
   font-size: 2rem;
   padding: 1rem 2rem;
 }
@@ -479,7 +437,6 @@ body {
   color: var(--color-dark-blue);
 }
 
-/* Появление контента — stagger после раскрытия фона */
 .mobile-menu__link,
 .mobile-menu__foot > * {
   opacity: 0;
@@ -503,9 +460,6 @@ body {
 .mobile-menu.is-open .mobile-menu__foot > *:nth-child(2) { transition-delay: 0.70s; }
 .mobile-menu.is-open .mobile-menu__foot > *:nth-child(3) { transition-delay: 0.76s; }
 
-/* ============================================
-   СОЦСЕТИ (меню + футер) — outline-иконки, перекраска через currentColor
-   ============================================ */
 .socials {
   display: flex;
   gap: 1.25rem;
@@ -525,18 +479,16 @@ body {
 
 .socials__link:hover {
   color: var(--color-blue);
-  transform: translateY(-0.125rem); /* тот же подъём, что у .btn:hover */
+  transform: translateY(-0.125rem);
   box-shadow: 0 0.5rem 1.25rem rgba(0, 42, 88, 0.15);
 }
 
-/* Инлайн-SVG: цвет наследуется через stroke="currentColor" (надёжно и при file://) */
 .socials__icon {
   display: block;
   width: 1.625rem;
   height: 1.625rem;
 }
 
-/* В футере — светлые на тёмном фоне */
 .socials--footer .socials__link { color: var(--color-light-blue); }
 .socials--footer .socials__link:hover { color: var(--color-white); }
 
@@ -547,7 +499,6 @@ body {
     transition-duration: 0.001s;
   }
 
-  /* Параллакс отключаем для тех, кто просил уменьшить движение (JS тоже не запускается) */
   .section--ask::before,
   .section--form::before,
   .section--faq::before,
@@ -558,15 +509,12 @@ body {
   }
 }
 
-/* ============================================
-   SECTION 1: HERO
-   ============================================ */
 .hero {
   background-image: url('../images/Hero_Section_LG.webp');
   background-color: var(--color-white);
   padding: 2rem var(--pad-x) 8rem;
   gap: 3rem;
-  min-height: 60rem; /* 960px по Figma */
+  min-height: 60rem;
 }
 
 .hero__content {
@@ -578,7 +526,7 @@ body {
 }
 
 .hero__left {
-  width: 38.625rem; /* 618px */
+  width: 38.625rem;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
@@ -593,8 +541,8 @@ body {
 .hero__benefits {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem; /* gap-2 по Figma */
-  padding: 0 2.625rem; /* px-[42px] по Figma */
+  gap: 0.5rem;
+  padding: 0 2.625rem;
 }
 
 .hero__benefit {
@@ -604,7 +552,7 @@ body {
 }
 
 .hero__benefit-icon {
-  width: 1.5rem; /* 24px */
+  width: 1.5rem;
   height: 1.5rem;
   flex-shrink: 0;
 }
@@ -638,16 +586,13 @@ body {
 .hero__image {
   width: 100%;
   height: auto;
-  max-height: 36.625rem; /* 586px */
+  max-height: 36.625rem;
   object-fit: cover;
   border-radius: 0.75rem;
 }
 
-/* ============================================
-   SECTION 2: «Вы замечаете это у себя?»
-   ============================================ */
 .section--ask {
-  min-height: 59.75rem; /* 956px */
+  min-height: 59.75rem;
   justify-content: center;
   color: var(--color-light-blue);
 }
@@ -657,18 +602,16 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3rem; /* 48px */
+  gap: 3rem;
   text-align: center;
-  flex-grow: 1; /* контейнер тянется на всю высоту секции */
+  flex-grow: 1;
 }
 
 .section--ask h2 {
   color: var(--color-light-blue);
-  line-height: 3rem; /* 48px по Figma */
+  line-height: 3rem;
 }
 
-/* Текстовый блок: тянется и разводит тексты к краям —
-   по центру остаётся пустое место под фоновую картинку */
 .ask__text {
   display: flex;
   flex-direction: column;
@@ -679,31 +622,28 @@ body {
 }
 
 .ask__list {
-  font-size: 1.25rem; /* 20px */
-  line-height: 2rem; /* 32px по Figma */
+  font-size: 1.25rem;
+  line-height: 2rem;
   color: var(--color-light-blue);
   text-align: left;
-  list-style: disc; /* возвращаем маркеры (reset.css убирает их) */
+  list-style: disc;
   list-style-position: outside;
-  padding-left: 1.5rem; /* отступ под маркеры */
+  padding-left: 1.5rem;
 }
 
 .ask__cta {
-  font-family: var(--font-display); /* Kereru по Figma */
-  font-size: 1.75rem; /* 28px */
-  line-height: 2rem; /* 32px по Figma */
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 2rem;
   text-align: center;
   color: var(--color-light-blue);
   max-width: 56rem;
 }
 
-/* ============================================
-   SECTION 3: ЦИГУН
-   ============================================ */
 .section--qigong {
   background-image: url('../images/3_Section_LG.webp');
   background-color: var(--color-mint);
-  min-height: 67.5rem; /* 1080px по Figma */
+  min-height: 67.5rem;
   justify-content: center;
   position: relative;
   overflow: hidden;
@@ -739,20 +679,17 @@ body {
 }
 
 .section--qigong .section__col {
-  max-width: 39.5rem; /* 632px — текст в левой половине, справа место под фигуру */
+  max-width: 39.5rem;
 }
 
-/* Интро-абзац под заголовком секции Цигун — не на всю ширину */
 .section--qigong .section__header .text-body {
-  max-width: 40rem; /* 640px */
+  max-width: 40rem;
 }
 
 .section__list {
   white-space: pre-line;
 }
 
-/* Человечки — абсолютные вырезки в полный рост, привязаны к секции (full-bleed как в Figma),
-   обрезаются краем секции через overflow: hidden.  */
 .section__figure {
   position: absolute;
   bottom: 0;
@@ -768,24 +705,21 @@ body {
 }
 
 .section__figure--qigong {
-  /* 3-Hum 449×744 — справа, 484px от правого края секции */
-  right: 30.25rem; /* 484px */
-  width: 28.0625rem; /* 449px */
+
+  right: 30.25rem;
+  width: 28.0625rem;
 }
 
 .section__figure--taichi {
-  /* Hum 491×825 — слева, 457px от левого края секции */
-  left: 28.5625rem; /* 457px */
-  width: 30.6875rem; /* 491px */
+
+  left: 28.5625rem;
+  width: 30.6875rem;
 }
 
-/* ============================================
-   SECTION 4: ТАЙЦЗИЦЮАНЬ
-   ============================================ */
 .section--taichi {
   background-image: url('../images/4_Section_LG.webp');
   background-color: var(--color-grey-blue);
-  min-height: 67.5rem; /* 1080px по Figma */
+  min-height: 67.5rem;
   justify-content: center;
   position: relative;
   overflow: hidden;
@@ -801,16 +735,13 @@ body {
 }
 
 .taichi__text {
-  max-width: 39.5rem; /* 632px */
-  margin-left: auto; /* текст в правой половине, слева место под фигуру */
+  max-width: 39.5rem;
+  margin-left: auto;
   display: flex;
   flex-direction: column;
   gap: 2rem;
 }
 
-/* ============================================
-   SECTION 5: ПОЧЕМУ ВО ВСЁМ МИРЕ
-   ============================================ */
 .section--world {
   background-color: var(--color-white);
 }
@@ -841,7 +772,7 @@ body {
 }
 
 .world__list {
-  list-style: disc; /* обычные круглые маркеры (reset.css их убирает) */
+  list-style: disc;
   list-style-position: outside;
   padding-left: 1.5rem;
 }
@@ -861,27 +792,24 @@ body {
 
 .world__img {
   width: 100%;
-  max-width: 39.25rem; /* 628px */
+  max-width: 39.25rem;
   height: auto;
   object-fit: cover;
   border-radius: 0.75rem;
 }
 
 .world__quote {
-  font-family: var(--font-display); /* Kereru */
+  font-family: var(--font-display);
   font-size: 1.75rem;
   line-height: 1.4;
   text-align: center;
   color: var(--color-blue);
 }
 
-/* ============================================
-   SECTION 6: НАСТАВНИК
-   ============================================ */
 .section--mentor {
   background-image: url('../images/6_Section_LG.webp');
   background-color: var(--color-light-blue);
-  min-height: 67.5rem; /* 1080px по Figma */
+  min-height: 67.5rem;
   justify-content: center;
   position: relative;
   overflow: hidden;
@@ -895,7 +823,7 @@ body {
 }
 
 .mentor__text {
-  max-width: 46rem; /* 736px — шире по тексту; фигура и иероглиф сдвинуты правее, чтобы не перекрывать */
+  max-width: 46rem;
   display: flex;
   flex-direction: column;
   gap: 2rem;
@@ -914,16 +842,16 @@ body {
 }
 
 .mentor__bio {
-  font-size: 1.25rem; /* 20px по Figma */
+  font-size: 1.25rem;
   line-height: 1.6;
   color: var(--color-dark-blue);
-  list-style: disc; /* обычные круглые маркеры (reset.css их убирает) */
+  list-style: disc;
   list-style-position: outside;
   padding-left: 1.5rem;
 }
 
 .mentor__bio li {
-  margin-bottom: 1rem; /* List spacing = 16px */
+  margin-bottom: 1rem;
 }
 
 .mentor__bio li:last-child {
@@ -940,27 +868,27 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  /* стеклянная плашка: полупрозрачный синий + размытие фона */
-  background-color: rgba(53, 120, 190, 0.25); /* --color-blue @ 25% */
+
+  background-color: rgba(53, 120, 190, 0.25);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.4);
-  padding: 1.5625rem; /* 25px */
+  padding: 1.5625rem;
   border-radius: 0.75rem;
 }
 
 .stat__num {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 4rem; /* 64px */
+  font-size: 4rem;
   line-height: 1;
   color: var(--color-dark-blue);
   text-align: center;
 }
 
 .stat__label {
-  font-size: 1rem; /* 16px — было 1.25rem (20px), из-за этого «лет практики» не помещалось */
-  font-weight: 700; /* bold */
+  font-size: 1rem;
+  font-weight: 700;
   color: var(--color-dark-blue);
   text-align: center;
   margin-top: 0.5rem;
@@ -968,18 +896,18 @@ body {
 }
 
 .mentor__final {
-  font-family: var(--font-display); /* Kereru */
+  font-family: var(--font-display);
   font-size: 1.75rem;
   line-height: 1.4;
   color: var(--color-dark-blue);
 }
 
 .mentor__picture {
-  /* фото-вырезка наставника: сдвинута на 5rem правее (было 320px от правого края) */
+
   position: absolute;
   bottom: 0;
-  right: 15rem; /* 240px */
-  width: 30.75rem; /* 492px */
+  right: 15rem;
+  width: 30.75rem;
   z-index: 1;
   pointer-events: none;
   user-select: none;
@@ -991,9 +919,6 @@ body {
   height: auto;
 }
 
-/* ============================================
-   SECTION 7: ФОРМАТЫ
-   ============================================ */
 .section--formats {
   background-color: var(--color-light-blue);
 }
@@ -1002,9 +927,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 3rem;
-  /* Подложка того же цвета, что фон секции: .container создаёт свой контекст
-     наложения (position+z-index), и без неё mix-blend-mode иконок смешивается
-     с прозрачностью, а не с фоном секции — белые квадраты не выбиваются. */
+
   background-color: var(--color-light-blue);
 }
 
@@ -1023,7 +946,7 @@ body {
 
 .format__icon {
   width: 100%;
-  max-width: 24rem; /* 384px */
+  max-width: 24rem;
   height: auto;
   aspect-ratio: 1 / 1;
   object-fit: contain;
@@ -1045,9 +968,6 @@ body {
   color: var(--color-dark-blue);
 }
 
-/* ============================================
-   SECTION 8: ФОРМА
-   ============================================ */
 .section--form::before { background-image: url('../images/8_Section_LG.webp'); }
 
 .section--form .container {
@@ -1077,18 +997,18 @@ body {
 }
 
 .form__inputs {
-  flex: 0 0 auto; /* по ширине вложенных полей, не растягивается */
+  flex: 0 0 auto;
   display: flex;
   gap: 1rem;
   align-items: center;
-  flex-wrap: nowrap; /* поля и кнопка в одну строку, без переносов */
+  flex-wrap: nowrap;
 }
 
 .form__input {
   flex: none;
-  width: 13.125rem; /* 210px по Figma — чтобы плейсхолдер не переносился */
+  width: 13.125rem;
   background-color: var(--color-light-blue);
-  height: 2.5rem; /* 40px по макету */
+  height: 2.5rem;
   padding: 0 1rem;
   border-radius: 1rem;
   font-size: 1rem;
@@ -1104,7 +1024,7 @@ body {
   margin-top: 0.5rem;
   font-family: var(--font-body);
   font-size: 1rem;
-  min-height: 1.25rem; /* резерв, чтобы форма не «прыгала» при появлении текста */
+  min-height: 1.25rem;
   color: var(--color-light-blue);
 }
 
@@ -1112,13 +1032,10 @@ body {
   color: var(--color-beige);
 }
 
-/* ============================================
-   МОДАЛКА «Связаться»
-   ============================================ */
 .modal {
   position: fixed;
   inset: 0;
-  z-index: 1000; /* выше шапки (100) и мобильного меню (110) */
+  z-index: 1000;
   display: none;
   align-items: center;
   justify-content: center;
@@ -1132,14 +1049,14 @@ body {
 .modal__overlay {
   position: absolute;
   inset: 0;
-  background-color: rgba(0, 42, 88, 0.55); /* затемнение в тон бренду */
+  background-color: rgba(0, 42, 88, 0.55);
 }
 
 .modal__dialog {
   position: relative;
-  z-index: 1; /* над оверлеем */
+  z-index: 1;
   width: 100%;
-  max-width: 26rem; /* 416px */
+  max-width: 26rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -1201,18 +1118,15 @@ body {
   margin-top: 0.5rem;
 }
 
-/* Поля и кнопка в модалке — стабильный размер на всех брейкпоинтах
-   (специфичность .modal__form … перебивает мобильные правила секционной формы) */
 .modal__form .form__input {
-  width: 100%; /* на всю ширину, без фикс. 210px из секции */
+  width: 100%;
   height: 3rem;
   padding: 0 1rem;
   font-size: 1rem;
-  border: 1px solid var(--color-beige-border); /* очерчиваем поле на бежевом фоне */
+  border: 1px solid var(--color-beige-border);
   border-radius: 1rem;
 }
 
-/* Кнопка в модалке — синяя (на бежевом фоне читается лучше бежевой) */
 .modal__form .btn--beige-form {
   width: 100%;
   height: 3rem;
@@ -1226,22 +1140,19 @@ body {
 }
 
 .modal__msg {
-  flex: none; /* в колонке не растягиваем по высоте (в секции было flex:1 1 100%) */
+  flex: none;
   margin-top: 0;
   color: var(--color-dark-blue);
 }
 
 .modal__msg.is-err {
-  color: #b04a3f; /* терракотовый — сигнал ошибки, читается на бежевом */
+  color: #b04a3f;
 }
 
-/* ============================================
-   SECTION 9: ОТЗЫВЫ
-   ============================================ */
 .section--reviews {
   background-color: var(--color-beige-light);
   position: relative;
-  z-index: 0; /* контекст наложения: на SM декор-арка уходит под контент (z-index:-1) */
+  z-index: 0;
 }
 
 .section--reviews .container {
@@ -1249,9 +1160,7 @@ body {
   flex-direction: column;
   gap: 2rem;
   background-color: var(--color-beige-light);
-  /* убираем контекст наложения (у .container глоб. z-index:2): тогда mix-blend-mode
-     декора и стрелок смешивается с фоном СЕКЦИИ, который покрывает и область выше
-     контейнера — поэтому над поднятым декором не появляется белой полосы */
+
   z-index: auto;
 }
 
@@ -1262,7 +1171,7 @@ body {
 .reviews__slider {
   display: flex;
   justify-content: space-between;
-  align-items: stretch; /* колонки одинаковой высоты */
+  align-items: stretch;
   gap: 2rem;
 }
 
@@ -1270,8 +1179,8 @@ body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  align-items: flex-start; /* контент по левому краю */
-  justify-content: flex-end; /* контент приклеен к низу, растёт вверх */
+  align-items: flex-start;
+  justify-content: flex-end;
   gap: 1rem;
 }
 
@@ -1282,7 +1191,7 @@ body {
 }
 
 .review__name {
-  font-family: var(--font-display); /* Kereru */
+  font-family: var(--font-display);
   font-size: 1.75rem;
   color: var(--color-slate);
 }
@@ -1300,13 +1209,11 @@ body {
   line-height: 1.6;
   color: var(--color-dark-blue);
   text-align: left;
-  overflow: hidden; /* для «шторки» на LG/MD: max-height задаёт JS по высоте фото */
+  overflow: hidden;
 }
 
-/* Кнопка-ссылка «Читать полностью / Свернуть» — показывается JS только на LG/MD,
-   когда текст отзыва выше фото. На SM текст всегда целиком, кнопка скрыта. */
 .review__more {
-  display: none; /* JS добавит .is-visible при переполнении */
+  display: none;
   align-items: center;
   gap: 0.5rem;
   margin-top: 0.5rem;
@@ -1330,71 +1237,64 @@ body {
   height: 0.5rem;
   border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
-  transform: rotate(45deg); /* шеврон вниз */
+  transform: rotate(45deg);
   margin-bottom: 0.15em;
   transition: transform 0.2s ease;
 }
 
 .review__more.is-expanded .review__more-icon {
-  transform: rotate(-135deg); /* шеврон вверх */
+  transform: rotate(-135deg);
   margin-bottom: -0.1em;
 }
 
 .reviews__images {
   flex: 1;
   position: relative;
-  min-height: 32.25rem; /* 516px — высота фото задаёт высоту блока (и левой колонки) */
+  min-height: 32.25rem;
 }
 
-/* picture-обёртки с единственным absolute-img не участвуют во flex-потоке */
 .reviews__bg-pic,
 .reviews__arrow-pic,
 .help__hum-pic {
   display: contents;
 }
 
-/* Декоративная картинка над фото — нижний край на 336px выше низа фото, режим darken */
 .reviews__bg {
   position: absolute;
-  bottom: 24rem; /* поднято выше (подобрано вручную) */
-  right: 0; /* по центру над фото (628 шире 409 → почти к правому краю) */
-  width: 39.25rem; /* 628px */
+  bottom: 24rem;
+  right: 0;
+  width: 39.25rem;
   height: auto;
   mix-blend-mode: darken;
 }
 
-/* Фото ученика: высота 516px, правый край в 109px от правого края контейнера */
 .reviews__photo {
   position: absolute;
   bottom: 0;
-  right: 6.8125rem; /* 109px от правого края контейнера */
-  height: 32.25rem; /* 516px */
-  width: auto; /* натуральная ширина (Kubyshkin 409px) */
+  right: 6.8125rem;
+  height: 32.25rem;
+  width: auto;
   border-radius: 0.75rem;
 }
 
-/* Стрелки-шевроны по бокам фото, верх стрелки в 240px от верха фото */
 .reviews__arrow {
   position: absolute;
-  bottom: 10.4375rem; /* верх стрелки 240px от верха фото (516 − 240 − 109) */
-  width: 6.8125rem; /* 109px */
+  bottom: 10.4375rem;
+  width: 6.8125rem;
   height: 6.8125rem;
   cursor: pointer;
   transition: opacity 0.2s ease;
   opacity: 0.85;
-  mix-blend-mode: darken; /* несовместим с transform — поэтому ховер без scale */
+  mix-blend-mode: darken;
 }
 
-.reviews__arrow--prev { right: 32.375rem; } /* вплотную слева от фото (109 + 409) */
-.reviews__arrow--next { right: 0; }         /* в 109px-полосе справа от фото */
+.reviews__arrow--prev { right: 32.375rem; }
+.reviews__arrow--next { right: 0; }
 
 .reviews__arrow:hover {
   opacity: 1;
 }
 
-/* ============================================
-   SECTION 10: FAQ
-   ============================================ */
 .section--faq::before { background-image: url('../images/10_Section_LG.webp'); }
 
 .section--faq .container {
@@ -1448,19 +1348,19 @@ body {
   height: 0.75rem;
   border-right: 0.125rem solid var(--color-light-blue);
   border-bottom: 0.125rem solid var(--color-light-blue);
-  transform: rotate(45deg); /* «галочка» вниз */
+  transform: rotate(45deg);
   transition: transform 0.25s ease;
-  margin-top: -0.25rem; /* оптическое центрирование */
+  margin-top: -0.25rem;
 }
 
 .faq__item--open .faq__chevron {
-  transform: rotate(-135deg); /* раскрыто — «галочка» вверх */
+  transform: rotate(-135deg);
 }
 
 .faq__answer {
   max-height: 0;
   overflow: hidden;
-  padding: 0 1.25rem; /* горизонтальный паддинг постоянный — раскрытие строго сверху вниз, без сдвига слева */
+  padding: 0 1.25rem;
   transition: max-height 0.3s ease, padding-bottom 0.3s ease;
 }
 
@@ -1475,19 +1375,14 @@ body {
   color: var(--color-light-blue);
 }
 
-/* ============================================
-   SECTION 11: КАК ПРАКТИКИ ПОМОГАЮТ
-   Люди — отдельными картинками в нижних углах (как в БЭМ-версии)
-   ============================================ */
 .section--help {
   background-image: url('../images/11_Section_LG.webp');
   background-color: var(--color-light-blue);
-  min-height: 60.9375rem; /* 975px */
+  min-height: 60.9375rem;
   position: relative;
   overflow: hidden;
 }
 
-/* Люди по нижним углам секции */
 .help__hum {
   position: absolute;
   bottom: 0;
@@ -1497,15 +1392,15 @@ body {
   user-select: none;
 }
 
-.help__hum--left { left: 0; width: 29.3125rem; }   /* 469px */
-.help__hum--right { right: 0; width: 30.0625rem; }  /* 481px */
+.help__hum--left { left: 0; width: 29.3125rem; }
+.help__hum--right { right: 0; width: 30.0625rem; }
 
 .section--help .container {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2rem;
-  max-width: 52.375rem; /* 838px */
+  max-width: 52.375rem;
 }
 
 .help__title {
@@ -1529,7 +1424,7 @@ body {
 }
 
 .help__highlight {
-  font-family: var(--font-display); /* Kereru — стиль H6, на всех брейкпоинтах */
+  font-family: var(--font-display);
   font-size: 1.75rem;
   line-height: 1.4;
   text-align: center;
@@ -1551,9 +1446,6 @@ body {
   white-space: pre-line;
 }
 
-/* ============================================
-   FOOTER
-   ============================================ */
 .footer {
   padding: var(--pad-y) var(--pad-x);
   display: flex;
@@ -1564,28 +1456,28 @@ body {
 .footer::before { background-image: url('../images/Footer_LG.webp'); }
 
 .footer__logo {
-  width: 12.5rem; /* 200px */
+  width: 12.5rem;
   height: 12.5rem;
   object-fit: cover;
   cursor: pointer;
 }
 
 .footer__logo.is-rotating {
-  animation: logo-spin 1.3s cubic-bezier(0.45, 0, 0.1, 1); /* тот же оборот, что у лого в hero */
+  animation: logo-spin 1.3s cubic-bezier(0.45, 0, 0.1, 1);
 }
 
 .footer__body {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 4rem; /* 64px между меню и кнопкой */
+  gap: 4rem;
 }
 
 .footer__nav {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 2.125rem; /* 34px */
+  gap: 2.125rem;
   flex-wrap: wrap;
 }
 
@@ -1606,7 +1498,7 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 1.5rem; /* кнопка, телефон, ряд соцсетей */
+  gap: 1.5rem;
 }
 
 .footer__phone {
@@ -1621,18 +1513,13 @@ body {
   color: var(--color-white);
 }
 
-/* ==================================================================================
-   MD: ≤ 1280px — макет 1280px
-   Применяем стили MD-Figma + меняем раскладку
-   ================================================================================== */
 @media (max-width: 1280px) {
   :root {
-    /* MD: padding 96px / 128px → 6rem / 8rem */
+
     --pad-y: 6rem;
     --pad-x: 8rem;
   }
 
-  /* Уменьшаем заголовки до 40px (по Figma MD) */
   .h1,
   .h2,
   .section__title,
@@ -1644,10 +1531,9 @@ body {
   .form__title,
   .hero__title,
   .section--ask h2 {
-    font-size: 2.5rem; /* 40px */
+    font-size: 2.5rem;
   }
 
-  /* Header: только логотип + бургер */
   .header__nav {
     display: none;
   }
@@ -1661,7 +1547,6 @@ body {
     height: 6rem;
   }
 
-  /* Лого слева, надпись по центру между лого и бургером, бургер справа */
   .header__center {
     flex: 1;
     flex-direction: row;
@@ -1672,7 +1557,6 @@ body {
     text-align: center;
   }
 
-  /* Hero */
   .hero {
     padding: 1rem var(--pad-x) 6rem;
   }
@@ -1682,7 +1566,7 @@ body {
   }
 
   .hero__left {
-    width: 31.5rem; /* 504px */
+    width: 31.5rem;
   }
 
   .hero__title {
@@ -1690,10 +1574,9 @@ body {
   }
 
   .section--ask {
-    min-height: 52.75rem; /* 844px */
+    min-height: 52.75rem;
   }
 
-  /* Section 7: уменьшаем иконки */
   .format__icon {
     max-width: 20.625rem;
   }
@@ -1702,124 +1585,114 @@ body {
     font-size: 2rem;
   }
 
-  /* Section 6 — фото меньше */
   .mentor__photo {
-    max-width: 26.9375rem; /* ~431px */
+    max-width: 26.9375rem;
   }
 
-  /* Параллакс-иероглифы — компактнее на MD */
   .parallax-sym {
     height: 32rem;
   }
-  .parallax-sym--3 { left: auto; right: 7.8125rem; height: 43.0625rem; } /* MD: 125px от правого края, высота 689px = ширина 203px (натур.) */
-  .parallax-sym--4 { left: 8rem; right: auto; height: 47.0625rem; } /* 128px от левого края, высота 753px = ширина 212px (натур.) */
-  .parallax-sym--6 { left: auto; right: 2.4375rem; height: 56.125rem; } /* 39px от правого края, высота 898px = ширина 238px (натур.) */
+  .parallax-sym--3 { left: auto; right: 7.8125rem; height: 43.0625rem; }
+  .parallax-sym--4 { left: 8rem; right: auto; height: 47.0625rem; }
+  .parallax-sym--6 { left: auto; right: 2.4375rem; height: 56.125rem; }
 
-  /* Секция 6 (Наставник) на MD — колонки как в LG: текст слева, фигура справа */
   .section--mentor {
-    min-height: auto; /* сбрасываем 1080px от LG — высота по контенту + паддинги 96/128 */
+    min-height: auto;
   }
   .mentor__row {
-    position: relative; /* чтобы z-index сработал */
-    z-index: 2; /* текст над иероглифом */
+    position: relative;
+    z-index: 2;
   }
   .mentor__text {
-    max-width: 42.125rem; /* 674px */
+    max-width: 42.125rem;
   }
   .section--mentor .mentor__picture {
     position: absolute;
     bottom: 0;
-    right: 7.5rem; /* 120px от правого края секции */
-    width: 26.9375rem; /* 431px */
+    right: 7.5rem;
+    width: 26.9375rem;
     max-width: none;
     margin: 0;
-    z-index: 3; /* фото поверх текста — слегка перекрывает левую колонку */
+    z-index: 3;
   }
 
-  /* Секция 8 (форма) на MD — подпись фиксированной ширины, текст переносится сам (без <br>) */
   .form__caption {
-    flex: 0 0 19.25rem; /* 308px */
+    flex: 0 0 19.25rem;
   }
 
-  /* Секция 9 (отзывы) на MD — по твоим значениям */
   .review__text {
-    font-size: 1.25rem; /* 20px */
-    line-height: 2rem; /* 32px */
+    font-size: 1.25rem;
+    line-height: 2rem;
   }
   .reviews__bg {
-    bottom: 20rem; /* было 24rem */
-    right: 0; /* впритык правого края контейнера */
-    width: 31.5rem; /* 504px */
+    bottom: 20rem;
+    right: 0;
+    width: 31.5rem;
   }
   .reviews__images {
-    min-height: 26.9375rem; /* 431px — высота фото при ширине 342px */
+    min-height: 26.9375rem;
   }
   .reviews__photo {
-    width: 21.375rem; /* 342px */
+    width: 21.375rem;
     height: auto;
-    right: 5.0625rem; /* 81px от правого края (= ширина стрелки) */
-    border-radius: 0; /* без скругления */
+    right: 5.0625rem;
+    border-radius: 0;
   }
   .reviews__arrow {
-    width: 5.0625rem; /* 81px */
+    width: 5.0625rem;
     height: 5.0625rem;
   }
-  .reviews__arrow--prev { right: 26.4375rem; } /* 423px = 81 + 342 — вплотную слева от фото */
+  .reviews__arrow--prev { right: 26.4375rem; }
 
-  /* Секция 11 (как помогают практики) на MD — люди по краям (left:0 / right:0 / bottom:0 наследуются от LG) */
-  .help__hum--left { width: 22.1875rem; } /* 355px */
-  .help__hum--right { width: 22rem; } /* 352px */
+  .help__hum--left { width: 22.1875rem; }
+  .help__hum--right { width: 22rem; }
   .help__body {
-    max-width: 42.5rem; /* 680px — блок текста (4 из 6 колонок сетки) */
+    max-width: 42.5rem;
   }
   .help__text {
     width: 100%;
-    text-align: left; /* основной текст по левому краю */
+    text-align: left;
   }
   .help__cta {
-    gap: 1.5rem; /* 24px между кнопкой и текстом под ней (было 16px) */
+    gap: 1.5rem;
   }
 
-  /* Секция 3 (Цигун) на MD — по твоим значениям */
   .section--qigong {
-    min-height: auto; /* сбрасываем 1080px от LG — высота по контенту + паддинги 96/128 */
+    min-height: auto;
   }
   .section--qigong .section__col {
-    max-width: 39.125rem; /* 626px */
+    max-width: 39.125rem;
   }
   .section--qigong .section__figure--qigong {
     position: absolute;
     bottom: 0;
-    right: 16.5rem; /* 264px от правого края секции */
-    width: 18.1875rem; /* 291px */
+    right: 16.5rem;
+    width: 18.1875rem;
     max-width: none;
     margin: 0;
   }
 
-  /* Секция 4 (Тайцзи) на MD — колонки как в LG: текст справа, фигура слева */
   .section--taichi {
-    min-height: auto; /* сбрасываем 1080px от LG — высота по контенту + паддинги 96/128 */
+    min-height: auto;
   }
   .taichi__text {
-    max-width: 39.125rem; /* 626px */
-    margin-left: auto; /* текст в правой половине, слева место под фигуру — как в LG */
+    max-width: 39.125rem;
+    margin-left: auto;
   }
   .section--taichi .section__figure--taichi {
     position: absolute;
     bottom: 0;
-    left: 9.4375rem; /* 151px от левого края секции */
-    width: 22.375rem; /* 358px */
+    left: 9.4375rem;
+    width: 22.375rem;
     max-width: none;
     margin: 0;
   }
 
-  /* Section 11 */
   .section--help {
     min-height: auto;
-    padding-bottom: 10.1875rem; /* 163px — больше дефолта, чтобы текст/кнопки не наезжали на фигуры людей */
+    padding-bottom: 10.1875rem;
   }
 
-  /* Backgrounds: MD-варианты */
   .hero {
     background-image: url('../images/Hero_Section_MD.webp');
   }
@@ -1849,17 +1722,13 @@ body {
   }
 }
 
-/* ==================================================================================
-   SM: ≤ 768px — макет 768px (всё в столбик)
-   ================================================================================== */
 @media (max-width: 768px) {
   :root {
-    /* SM: padding 128px / 32px → 8rem / 2rem */
+
     --pad-y: 8rem;
     --pad-x: 2rem;
   }
 
-  /* Заголовки в SM крупнее (64px по Figma SM) */
   .h1,
   .h2,
   .section__title,
@@ -1871,21 +1740,19 @@ body {
   .form__title,
   .hero__title,
   .section--ask h2 {
-    font-size: 4rem; /* 64px */
-    line-height: 3rem; /* 48px — единый межстрочный заголовков H2 на SM */
+    font-size: 4rem;
+    line-height: 3rem;
     text-align: center;
   }
 
-  /* Заголовки секций 2/3/4 — по левому краю (как в макете), центрировался только размер */
   .section__title,
   .section--ask h2 {
     text-align: left;
   }
   .section--ask h2 {
-    align-self: flex-start; /* контейнер секции 2 центрирует флекс-элементы — выводим заголовок влево */
+    align-self: flex-start;
   }
 
-  /* Header: компактный + бургер */
   .header {
     flex-wrap: wrap;
     gap: 0.75rem;
@@ -1905,7 +1772,7 @@ body {
   }
 
   .header__logo-text {
-    font-size: 2.25rem; /* 36px */
+    font-size: 2.25rem;
     text-align: center;
   }
 
@@ -1916,12 +1783,11 @@ body {
 
   .burger__line {
     width: 4rem;
-    height: 0.4375rem; /* потолще */
+    height: 0.4375rem;
   }
   .burger__line--top { transform: translate(-50%, -50%) translateY(-1.125rem) rotate(0deg); }
   .burger__line--bot { transform: translate(-50%, -50%) translateY(1.125rem) rotate(0deg); }
 
-  /* Hero */
   .hero {
     padding: 1rem var(--pad-x) 8rem;
     gap: 2rem;
@@ -1963,56 +1829,50 @@ body {
   }
 
   .hero__benefit-text {
-    font-size: 1.75rem; /* 28px по Figma SM */
+    font-size: 1.75rem;
   }
 
   .hero__cta {
-    align-items: center; /* кнопка и подпись по центру на SM */
+    align-items: center;
     width: 100%;
   }
 
   .hero__cta-note {
-    font-size: 1.5rem; /* 24px — «Первое занятие бесплатно» */
+    font-size: 1.5rem;
   }
 
   .btn--primary {
     padding: 3rem;
-    font-size: 2rem; /* 32px */
+    font-size: 2rem;
     width: 100%;
   }
 
-  /* Тексты крупнее (по Figma SM) */
   .text-body,
   .ask__list {
-    font-size: 2rem; /* 32px */
-    line-height: 1.3125; /* 42px — плотнее, было 1.6 (≈51px) */
+    font-size: 2rem;
+    line-height: 1.3125;
   }
 
-  /* H6 (концовки с Kereru) на SM — единый размер 40px (как world__quote / mentor__final / help__highlight) */
   .text-lead {
-    font-size: 2.5rem; /* 40px */
-    line-height: 1; /* 40px — межстрочный равен размеру шрифта */
+    font-size: 2.5rem;
+    line-height: 1;
   }
 
-  /* На SM текст не растягивается на всю высоту секции —
-     фиксированный промежуток между списком и h6 */
   .ask__text {
     justify-content: flex-start;
     flex-grow: 0;
-    gap: 8.0625rem; /* 129px между текстом и .ask__cta */
+    gap: 8.0625rem;
   }
 
-  /* ask__cta на SM — особый размер по макету (выбивается из H6) */
   .ask__cta {
-    font-size: 3rem; /* 48px */
-    line-height: 3rem; /* 48px */
+    font-size: 3rem;
+    line-height: 3rem;
   }
 
   .h3 {
     font-size: 2rem;
   }
 
-  /* Section 3, 4, 5: в столбик */
   .section__columns,
   .world__row {
     flex-direction: column;
@@ -2021,8 +1881,8 @@ body {
   }
 
   .world__title {
-    text-align: left; /* заголовок по левому краю на SM */
-    line-height: 3rem; /* 48px — H2_SM 64/48 */
+    text-align: left;
+    line-height: 3rem;
   }
 
   .world__text {
@@ -2030,16 +1890,16 @@ body {
   }
 
   .world__picture {
-    justify-content: center; /* картинка по центру на SM */
+    justify-content: center;
   }
 
   .world__img {
-    max-width: 28.8125rem; /* 461px — ширина по макету SM */
+    max-width: 28.8125rem;
   }
 
   .world__quote {
-    font-size: 2.5rem; /* 40px */
-    line-height: 2.5rem; /* 40px — H6 40/40 */
+    font-size: 2.5rem;
+    line-height: 2.5rem;
   }
 
   .taichi__inner {
@@ -2047,66 +1907,62 @@ body {
     gap: 1.5rem;
   }
 
-  /* Секция 3 (Цигун) на SM — по твоим значениям */
   .section--qigong .section__title {
-    max-width: 39.4375rem; /* 631px — заголовок не на всю ширину */
+    max-width: 39.4375rem;
   }
   .section--qigong .section__col {
-    max-width: 33.1875rem; /* 531px */
+    max-width: 33.1875rem;
   }
   .section--qigong .section__figure--qigong {
-    right: 0; /* правый нижний край */
+    right: 0;
     bottom: 0;
-    width: 18.5625rem; /* 297px */
+    width: 18.5625rem;
   }
 
-  /* Секция 4 (Тайцзи) на SM — по твоим значениям */
   .section--taichi {
-    min-height: 62.3125rem; /* 997px — низ иероглифа (top -35 + высота 1032), чтобы overflow не срезал его снизу */
+    min-height: 62.3125rem;
   }
   .section--taichi .section__figure--taichi {
-    left: 0; /* приклеено к левому нижнему краю, без отступов */
+    left: 0;
     bottom: 0;
-    width: 17.8125rem; /* 285px */
+    width: 17.8125rem;
   }
   .taichi__text {
-    margin-left: 12.5625rem; /* 201px → текст в 233px от левого края секции (32px паддинг + 201) */
+    margin-left: 12.5625rem;
   }
 
-  /* Параллакс-иероглифы — на SM поменьше */
   .parallax-sym {
     height: 28rem;
   }
   .parallax-sym--3 {
     left: auto;
-    right: -2.625rem; /* за правый край 42px */
-    width: 15.4375rem; /* 247px */
+    right: -2.625rem;
+    width: 15.4375rem;
     height: auto;
-    top: -2rem; /* привязка к верху, немного заходя за край (параллакс на SM отключён) */
-    transform: none; /* статично — без центрирования translateY */
+    top: -2rem;
+    transform: none;
   }
   .parallax-sym--4 {
-    left: -2.25rem; /* левее края 36px */
+    left: -2.25rem;
     right: auto;
-    width: 15.8125rem; /* 253px */
-    height: 64.5rem; /* 1032px по макету (натур. соотношение дало бы 898 — символ растянут по вертикали) */
-    top: -2.1875rem; /* выше верха 35px — УТОЧНИТЬ (пользователь: похоже больше) */
-    transform: none; /* статично */
+    width: 15.8125rem;
+    height: 64.5rem;
+    top: -2.1875rem;
+    transform: none;
   }
   .parallax-sym--6 {
     left: auto;
-    right: 1.5rem; /* 24px от правого края секции */
+    right: 1.5rem;
     top: auto;
-    bottom: -2.125rem; /* уходит ниже секции на 34px */
-    transform: none; /* статично, без центрирования по вертикали */
-    height: 56.125rem; /* 898px → ширина 238px (натур. соотношение) */
-    z-index: 1; /* под фото и текстом */
+    bottom: -2.125rem;
+    transform: none;
+    height: 56.125rem;
+    z-index: 1;
   }
 
-  /* Section 6: всё в столбик */
   .section--mentor {
-    min-height: 129.875rem; /* 2078px — высота секции по макету SM */
-    padding-bottom: 0; /* фото приклеено к низу секции, без нижнего отступа */
+    min-height: 129.875rem;
+    padding-bottom: 0;
   }
 
   .mentor__row {
@@ -2115,24 +1971,23 @@ body {
   }
 
   .mentor__label {
-    font-size: 2rem; /* 32px — H4 */
-    line-height: normal; /* auto */
+    font-size: 2rem;
+    line-height: normal;
   }
 
   .mentor__name {
-    font-size: 4rem; /* 64px */
-    line-height: 4rem; /* 64px */
-    text-align: left; /* заголовок по левому краю на SM */
+    font-size: 4rem;
+    line-height: 4rem;
+    text-align: left;
   }
 
-  /* Фото в поток: по центру, прижато к низу секции, не перекрывает текст */
   .section--mentor .mentor__picture {
     position: relative;
     right: auto;
     bottom: auto;
-    width: 26.9375rem; /* 431px */
-    margin-top: auto; /* выталкивает фото к низу секции */
-    z-index: 2; /* над иероглифом */
+    width: 26.9375rem;
+    margin-top: auto;
+    z-index: 2;
   }
 
   .mentor__bio {
@@ -2140,9 +1995,9 @@ body {
   }
 
   .mentor__final {
-    font-size: 2.5rem; /* 40px */
-    line-height: 2.5rem; /* 40px — H6 40/40 */
-    max-width: 28.9375rem; /* 463px */
+    font-size: 2.5rem;
+    line-height: 2.5rem;
+    max-width: 28.9375rem;
     text-align: left;
   }
 
@@ -2162,49 +2017,47 @@ body {
     font-size: 1.25rem;
   }
 
-  /* Section 7: в столбик */
   .formats__row {
     flex-direction: column;
     gap: 2rem;
   }
 
   .format {
-    gap: 0; /* убираем общий gap; отступ иконка→подзаголовок задаём отдельно */
+    gap: 0;
   }
 
   .format__icon {
-    max-width: 44rem; /* 704px — во всю ширину контента на SM */
+    max-width: 44rem;
   }
 
   .format__title {
-    font-size: 3rem; /* 48px */
-    line-height: 2.5rem; /* 40px — подзаголовок 48/40 */
-    margin-top: 1rem; /* отступ от иконки; до текста ниже — без отступа */
+    font-size: 3rem;
+    line-height: 2.5rem;
+    margin-top: 1rem;
   }
 
   .format__desc {
-    font-size: 2rem; /* 32px */
-    line-height: 2.625rem; /* 42px — обычный текст 32/42 */
-    margin-top: 0.5rem; /* 8px — отступ от подзаголовка */
+    font-size: 2rem;
+    line-height: 2.625rem;
+    margin-top: 0.5rem;
   }
 
   .br-sm {
-    display: inline; /* перенос строки активен на SM */
+    display: inline;
   }
 
-  /* Section 8: форма в столбик */
   .section--form .container {
-    gap: 1.5rem; /* 24px над формой (было 48px) */
+    gap: 1.5rem;
   }
 
   .form__row {
     flex-direction: column;
     align-items: stretch;
-    gap: 3rem; /* 48px до полей — как отступ перед кнопкой */
+    gap: 3rem;
   }
 
   .form__caption {
-    flex: 0 0 auto; /* в колонке сброс: иначе flex-basis 18rem даёт подписи высоту 288px → лишний отступ */
+    flex: 0 0 auto;
     text-align: center;
     font-size: 2rem;
   }
@@ -2217,24 +2070,23 @@ body {
   .form__input {
     width: 100%;
     height: auto;
-    padding: 1.5rem; /* по горизонтали 24px */
+    padding: 1.5rem;
     font-size: 2rem;
     border-radius: 3rem;
   }
 
   .btn--beige-form {
-    width: auto; /* не на всю ширину — кнопка выделяется */
+    width: auto;
     height: auto;
-    margin-top: 2rem; /* +16px gap полей = 48px отступ перед кнопкой */
-    padding: 1.5rem 6rem; /* по горизонтали 96px внутри кнопки */
+    margin-top: 2rem;
+    padding: 1.5rem 6rem;
     font-size: 2rem;
-    font-weight: 700; /* bold */
+    font-weight: 700;
     border-radius: 3rem;
   }
 
-  /* Section 9: заголовок сверху → конструкция фото на всю ширину → текст внизу */
   .section--reviews {
-    padding: 6rem 2rem; /* 96 / 32 — для этой секции на SM */
+    padding: 6rem 2rem;
   }
 
   .reviews__slider {
@@ -2242,22 +2094,18 @@ body {
     gap: 2rem;
   }
 
-  /* Контейнер секции не создаёт containing block — тогда декор-арка считается
-     от самой секции; фон прозрачный, чтобы арка (z-index:-1) просвечивала
-     (цвет даёт сама секция) */
   .section--reviews .container {
     position: static;
     background: transparent;
   }
 
-  /* Блок фото со стрелками — сверху, на всю ширину */
   .reviews__images {
     order: -1;
     width: 100%;
-    min-height: 0; /* сброс 431px от MD — высоту задаёт фото */
+    min-height: 0;
     display: flex;
     justify-content: center;
-    margin-top: 6.25rem; /* 100px — фото со стрелками ниже относительно арки */
+    margin-top: 6.25rem;
   }
 
   .reviews__photo {
@@ -2266,13 +2114,12 @@ body {
     max-width: none;
     height: auto;
     margin: 0;
-    mix-blend-mode: normal; /* фото — обычное наложение, без darken */
-    border-radius: 0; /* сброс общего скругления */
-    border-top-left-radius: 16rem; /* 256px — арка сверху (под webp с аркой / обычное фото) */
+    mix-blend-mode: normal;
+    border-radius: 0;
+    border-top-left-radius: 16rem;
     border-top-right-radius: 16rem;
   }
 
-  /* Стрелки по краям, чуть ниже середины фото (≈222px от низа при фото 516 → 43%) */
   .reviews__arrow {
     top: auto;
     bottom: 43%;
@@ -2284,15 +2131,13 @@ body {
   .reviews__arrow--prev { left: 0; right: auto; }
   .reviews__arrow--next { right: 0; left: auto; }
 
-  /* Декоративная арка — по центру, под контентом, на 106px ниже верха секции.
-     z-index:-1 — позади фото и текста, но над фоном секции (darken сохранён) */
   .reviews__bg {
     left: 0;
     right: 0;
     margin: 0 auto;
     width: 92%;
     bottom: auto;
-    top: 9.5rem; /* подобрано вручную — от верха секции */
+    top: 9.5rem;
     z-index: -1;
   }
 
@@ -2318,7 +2163,6 @@ body {
     font-size: 2rem;
   }
 
-  /* Section 10 */
   .faq__q {
     font-size: 1.5rem;
   }
@@ -2327,13 +2171,12 @@ body {
     font-size: 1.5rem;
   }
 
-  /* Section 11 */
   .section--help {
-    padding-bottom: 6.9375rem; /* 111px от текста до низа секции */
+    padding-bottom: 6.9375rem;
   }
   .help__title {
     align-self: stretch;
-    text-align: left; /* заголовок по левому краю */
+    text-align: left;
   }
   .help__text {
     font-size: 2rem;
@@ -2341,14 +2184,14 @@ body {
   .help__highlight {
     font-size: 2.5rem;
   }
-  /* Люди в нижних углах — у краёв секции (bottom:0 / left:0 / right:0 из базы) */
-  .help__hum--left { width: 16.625rem; }   /* 266px */
-  .help__hum--right { width: 15.6875rem; }  /* 251px */
-  /* Текст под кнопкой «Записаться» */
+
+  .help__hum--left { width: 16.625rem; }
+  .help__hum--right { width: 15.6875rem; }
+
   .help__note {
-    max-width: 23rem; /* 368px */
-    font-size: 1.5rem; /* 24px */
-    line-height: 3rem; /* 48px */
+    max-width: 23rem;
+    font-size: 1.5rem;
+    line-height: 3rem;
   }
 
   .btn--primary-lg {
@@ -2357,7 +2200,6 @@ body {
     font-size: 2rem;
   }
 
-  /* Footer */
   .footer__logo {
     width: 16rem;
     height: 16rem;
@@ -2377,7 +2219,6 @@ body {
     font-size: 2rem;
   }
 
-  /* На SM параллакс отключён (см. script.js) — выравниваем ::before в ровный cover без запаса хода */
   .section--ask::before,
   .section--form::before,
   .section--faq::before,
@@ -2387,7 +2228,6 @@ body {
     transform: none;
   }
 
-  /* Backgrounds: SM */
   .hero {
     background-image: url('../images/Hero_Section_SM.webp');
   }

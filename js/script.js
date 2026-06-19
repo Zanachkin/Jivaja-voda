@@ -1,7 +1,5 @@
-// ============================================
-// ВРАЩЕНИЕ ЛОГОТИПА на hover (360°)
-// Не чаще одного оборота в 10 сек после завершения предыдущего.
-// ============================================
+
+
 (() => {
   const logos = document.querySelectorAll('.header__logo, .footer__logo');
   if (logos.length === 0) return;
@@ -28,13 +26,9 @@
   });
 })();
 
-// ============================================
-// БУРГЕР-МЕНЮ (MD/SM)
-// ============================================
 const burgerBtn = document.getElementById('burger-btn');
 const mobileMenu = document.getElementById('mobile-menu');
 
-// Меню и бургер-крестик — одна кнопка (toggle). Закрытие морфит крестик обратно в бургер.
 const setMenu = (open) => {
   if (!mobileMenu) return;
   mobileMenu.classList.toggle('is-open', open);
@@ -52,21 +46,16 @@ if (burgerBtn) {
   });
 }
 
-// Любой клик по ссылке/кнопке/соцсети внутри меню — закрываем
 if (mobileMenu) {
   mobileMenu.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => setMenu(false));
   });
 }
 
-// Esc закрывает меню
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') setMenu(false);
 });
 
-// ============================================
-// FAQ-аккордеон: открыт всегда один пункт
-// ============================================
 const faqItems = document.querySelectorAll('.faq__item');
 
 faqItems.forEach((item) => {
@@ -82,10 +71,6 @@ faqItems.forEach((item) => {
   });
 });
 
-// ============================================
-// Форма записи — отправка в Telegram + email (sendLead.php)
-// При недоступности PHP — fallback на mailto.
-// ============================================
 const contactForm = document.getElementById('contact-form');
 if (contactForm) {
   const formMsg = document.getElementById('form-msg');
@@ -95,7 +80,6 @@ if (contactForm) {
     formMsg.classList.toggle('is-err', !ok);
   };
 
-  // Запасной путь: открыть почтовый клиент, если сайт не смог отправить сам
   const mailtoFallback = (name, phone) => {
     const body = 'Заявка с сайта «Живая вода»\n\nИмя: ' + (name || '—') + '\nТелефон: ' + phone;
     window.location.href = 'mailto:asket1304@mail.ru?subject=' +
@@ -133,15 +117,8 @@ if (contactForm) {
   });
 }
 
-// ============================================
-// Слайдер отзывов
-// Отзывы хранятся в массиве reviews; стрелки листают по кругу.
-// TODO: добавить реальные отзывы из Google / Яндекс Карт (клуб «Живая вода», Гомель)
-//       — у каждого: name, age, text, photo.
-// ============================================
 (() => {
-  // Тексты — из папки «Отзывы» (лёгкая правка явных опечаток). Возраст пока пустой — нет данных.
-  // Виталий и В. З. без фото — временно подставлены чужие (помечено).
+
   const reviews = [
     {
       name: 'Александр Кубышкин',
@@ -159,7 +136,7 @@ if (contactForm) {
       name: 'Виталий Ярошевич',
       age: '',
       text: 'Если вы ищете место для глубокого изучения цигун и тайцзицюань, то школа «Живая вода» — это лучший выбор в Гомеле. Главная ценность здесь — это, безусловно, наставник. Алексей Анатольевич — Мастер с большой буквы и настоящий профессионал своего дела. Это легендарный тренер по ушу, дипломированный специалист, который не просто показывает движения, а передаёт саму суть восточных практик. Его глубокие знания и многолетний опыт чувствуются в каждом совете. Очень радует и организационный момент. Зал расположен в самом центре города (ул. Крестьянская, 23, здание 24-й школы), что невероятно удобно: легко добраться из любого района. Расписание также продумано до мелочей — вечерние тренировки в будни позволяют спокойно успеть после работы, а утренние занятия по субботам помогают правильно настроиться на выходные. Если хотите поправить здоровье, обрести внутреннее спокойствие и учиться у легенды — вам точно сюда. Рекомендую на все 100%!',
-      photo: 'images/Kubyshkin.png', // нет фото — временно подставлено
+      photo: 'images/Kubyshkin.png',
     },
     {
       name: 'Алла Голубева',
@@ -171,7 +148,7 @@ if (contactForm) {
       name: 'Валентина Зайцева',
       age: '',
       text: 'Очень рада, что открыла для себя мир цигун и тайцзи. Результаты почувствовала довольно быстро. Было многое — танцы, дзюдо, пилатес, шейпинг, йога, зал, — но это совсем другое. Что немаловажно, тренер — профессионал своего дела, а не дилетант, с которым можно получить травмы. Рекомендую всем попробовать.',
-      photo: 'images/Alla-Golubeva.png', // нет фото — временно подставлено
+      photo: 'images/Alla-Golubeva.png',
     },
   ];
 
@@ -190,24 +167,20 @@ if (contactForm) {
   let current = 0;
   let expanded = false;
 
-  // Шторка «Читать полностью» — только на LG/MD (>768px).
-  // Текст обрезается по высоте фото, чтобы фото не уезжало вниз.
   const mqDesktop = window.matchMedia('(min-width: 769px)');
 
   const clamp = () => {
     if (!textEl || !photoEl || !moreBtn) return;
 
-    // SM: текст всегда целиком, без шторки
     if (!mqDesktop.matches) {
       textEl.style.maxHeight = '';
       moreBtn.classList.remove('is-visible', 'is-expanded');
       return;
     }
 
-    // Доступная под текст высота = высота фото − header − кнопка − отступы
     const photoH = photoEl.getBoundingClientRect().height;
     const headerH = headerEl ? headerEl.getBoundingClientRect().height : 0;
-    moreBtn.classList.add('is-visible'); // временно видима, чтобы измерить её высоту
+    moreBtn.classList.add('is-visible');
     const btnH = moreBtn.getBoundingClientRect().height;
     const gap = parseFloat(getComputedStyle(textEl.parentElement).rowGap) || 16;
     const btnMargin = parseFloat(getComputedStyle(moreBtn).marginTop) || 8;
@@ -228,7 +201,7 @@ if (contactForm) {
         if (moreText) moreText.textContent = 'Читать полностью';
       }
     } else {
-      // текст помещается целиком — кнопка не нужна
+
       textEl.style.maxHeight = '';
       moreBtn.classList.remove('is-visible', 'is-expanded');
     }
@@ -240,7 +213,7 @@ if (contactForm) {
     if (ageEl) ageEl.textContent = r.age;
     if (textEl) textEl.textContent = r.text;
     if (photoEl && r.photo) photoEl.src = r.photo;
-    expanded = false; // при смене отзыва шторка сбрасывается
+    expanded = false;
     clamp();
   };
 
@@ -259,20 +232,12 @@ if (contactForm) {
     });
   }
 
-  // Высота фото на MD зависит от загруженной картинки — пересчёт после load и при ресайзе
   if (photoEl) photoEl.addEventListener('load', clamp);
   window.addEventListener('resize', clamp);
 
   render();
 })();
 
-// ============================================
-// ПАРАЛЛАКС иероглифов *-Sym.svg
-// Иероглиф двигается быстрее секции на скролле.
-// Скорость задаётся через data-parallax-speed (доля от смещения секции).
-// Уважаем prefers-reduced-motion. На мобильных (SM ≤768px) отключён —
-// иероглифы статичны (плавный скролл, экономия батареи).
-// ============================================
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isMobile = window.matchMedia('(max-width: 768px)').matches;
@@ -288,18 +253,15 @@ if (contactForm) {
       if (!section) return;
 
       const rect = section.getBoundingClientRect();
-      // Пропускаем секции, которые сильно вне viewport
+
       if (rect.bottom < -200 || rect.top > viewportH + 200) return;
 
-      // Когда центр секции совпадает с центром viewport — смещение 0.
-      // Уходит вверх — иероглиф уходит вверх ещё быстрее (отрицательный translateY).
       const sectionMid = rect.top + rect.height / 2;
       const viewMid = viewportH / 2;
-      const diff = sectionMid - viewMid; // положительное — секция ниже центра, отрицательное — выше
+      const diff = sectionMid - viewMid;
 
       const speed = parseFloat(el.dataset.parallaxSpeed) || 0.3;
-      // Базовое позиционирование иероглифа: top: 50% + translateY(-50%).
-      // Добавляем дополнительное смещение, обгоняющее секцию.
+
       const offset = -diff * speed;
 
       el.style.transform = `translate3d(0, calc(-50% + ${offset}px), 0)`;
@@ -319,21 +281,14 @@ if (contactForm) {
   update();
 })();
 
-// ============================================
-// ПАРАЛЛАКС ФОНА секций (секция 2, форма, FAQ, футер)
-// Фон вынесен на ::before и двигается медленнее скролла. Сдвиг задаётся
-// через CSS-переменную --parallax-bg и ограничен запасом хода ±10% высоты
-// секции (в style.css ::before выше секции: top:-10% / height:120%).
-// Уважаем prefers-reduced-motion. На SM (≤768px) отключён — фон статичен.
-// ============================================
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isMobile = window.matchMedia('(max-width: 768px)').matches;
   const sections = document.querySelectorAll('.section--ask, .section--form, .section--faq, .footer');
   if (reduceMotion || isMobile || sections.length === 0) return;
 
-  const SPEED = 0.12; // доля смещения секции — чем больше, тем заметнее параллакс
-  const RANGE = 0.10; // запас хода = 10% высоты секции (синхронно с CSS top:-10%/height:120%)
+  const SPEED = 0.12;
+  const RANGE = 0.10;
   let ticking = false;
 
   const update = () => {
@@ -341,14 +296,12 @@ if (contactForm) {
     const viewMid = viewportH / 2;
     sections.forEach((el) => {
       const rect = el.getBoundingClientRect();
-      // Пропускаем секции далеко за пределами viewport
+
       if (rect.bottom < -200 || rect.top > viewportH + 200) return;
 
-      // Когда центр секции совпадает с центром viewport — смещение 0 (фон по центру).
       const sectionMid = rect.top + rect.height / 2;
       const diff = sectionMid - viewMid;
 
-      // Двигаем фон в том же направлении, что и скролл, но медленнее → эффект отставания.
       const maxShift = rect.height * RANGE;
       let offset = diff * SPEED;
       if (offset > maxShift) offset = maxShift;
@@ -371,12 +324,6 @@ if (contactForm) {
   update();
 })();
 
-// ============================================
-// МОДАЛКА «Связаться»
-// Открывается кнопками .js-modal-open. Телефон обязателен, имя — нет.
-// Отправка — тот же путь, что у секционной формы (sendLead.php + mailto fallback).
-// href="#form" остаётся запасным вариантом, если JS не выполнится.
-// ============================================
 (() => {
   const modal = document.getElementById('contact-modal');
   if (!modal) return;
@@ -405,14 +352,12 @@ if (contactForm) {
 
   openers.forEach((btn) => btn.addEventListener('click', open));
 
-  // Закрытие: крестик и оверлей ([data-modal-close]), а также Esc
   modal.querySelectorAll('[data-modal-close]').forEach((el) =>
     el.addEventListener('click', close));
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && modal.classList.contains('is-open')) close();
   });
 
-  // Отправка формы модалки
   if (form) {
     const setMsg = (text, ok) => {
       if (!formMsg) return;
