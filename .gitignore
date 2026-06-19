@@ -1,0 +1,10 @@
+# секреты — НЕ публиковать (токен бота, chat_id, почта)
+config.php
+
+# архивы-дубликаты
+*.zip
+
+# системное
+desktop.ini
+Thumbs.db
+.DS_Store

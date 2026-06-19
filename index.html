@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Живая вода — занятия по Тайцзицюань и Цигун</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============================================
+       SECTION 1 — HERO + HEADER
+       ============================================ -->
+  <section class="section hero" id="hero">
+    <header class="header">
+      <nav class="header__nav header__nav--left">
+        <a href="#qigong" class="header__link header__link--active">Цигун</a>
+        <a href="#taichi" class="header__link">Тайцзи</a>
+        <a href="#mentor" class="header__link">О нас</a>
+        <a href="#reviews" class="header__link">Отзывы</a>
+      </nav>
+
+      <div class="header__center">
+        <picture>
+          <source media="(max-width: 768px)" srcset="images/logo_SM.webp">
+          <source media="(max-width: 1280px)" srcset="images/logo_MD.webp">
+          <img src="images/logo_LG.webp" alt="Живая вода" class="header__logo">
+        </picture>
+        <span class="header__logo-text">Занятия по Тайцзицюань и Цигун</span>
+      </div>
+
+      <nav class="header__nav header__nav--right">
+        <a href="#faq" class="header__link">Частые вопросы</a>
+        <a href="#footer" class="header__link">Контакты</a>
+        <a href="#form" class="btn btn--beige js-modal-open">Связаться</a>
+      </nav>
+
+      <button class="header__burger" id="burger-btn" aria-label="Открыть меню" aria-expanded="false">
+        <span class="burger__line burger__line--top">
+          <span class="burger__half burger__half--l"></span>
+          <span class="burger__half burger__half--r"></span>
+        </span>
+        <span class="burger__line burger__line--mid"></span>
+        <span class="burger__line burger__line--bot">
+          <span class="burger__half burger__half--l"></span>
+          <span class="burger__half burger__half--r"></span>
+        </span>
+      </button>
+    </header>
+
+    <!-- Полноэкранное мобильное меню (закрывается тем же бургером) -->
+    <div class="mobile-menu" id="mobile-menu">
+      <nav class="mobile-menu__nav">
+        <a href="#qigong" class="mobile-menu__link">Цигун</a>
+        <a href="#taichi" class="mobile-menu__link">Тайцзи</a>
+        <a href="#mentor" class="mobile-menu__link">О нас</a>
+        <a href="#reviews" class="mobile-menu__link">Отзывы</a>
+        <a href="#faq" class="mobile-menu__link">Частые вопросы</a>
+        <a href="#footer" class="mobile-menu__link">Контакты</a>
+      </nav>
+
+      <div class="mobile-menu__foot">
+        <a href="#form" class="btn btn--beige mobile-menu__cta js-modal-open">Связаться</a>
+        <a href="tel:+375296489951" class="mobile-menu__phone">+375 29 648 99 51</a>
+        <div class="socials">
+          <a href="https://www.instagram.com/jivaia_voda?igsh=MWx6Ymp1eGFkNTZxOA==" class="socials__link" aria-label="Instagram" target="_blank" rel="noopener">
+<svg class="socials__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.5" cy="7.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://t.me/+375296489951" class="socials__link" aria-label="Telegram" target="_blank" rel="noopener">
+<svg class="socials__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"/></svg>
+          </a>
+          <a href="https://vk.com/club235671812" class="socials__link" aria-label="VK" target="_blank" rel="noopener">
+<svg class="socials__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5h-1.7c-1.5 0 -1.9 .6 -2.4 1.7c-.7 1.6 -1.8 3.3 -2.3 3.3c-.3 0 -.6 -.3 -.6 -1v-3.5c0 -.5 -.2 -.5 -1 -.5h-3c-.6 0 -.9 .2 -.9 .5c0 .6 .9 .7 1 2.5v3c0 .7 -.1 .9 -.4 .9c-.7 0 -2 -1.8 -2.8 -3.9c-.2 -.5 -.3 -.9 -1.1 -.9h-1.7c-.5 0 -.8 .2 -.8 .6c0 .5 .6 3 3.3 6.3c1.8 2.2 4 3.4 6 3.4c1.2 0 1.4 -.3 1.4 -.8v-1.6c0 -.6 .1 -.7 .5 -.7c.3 0 .8 .2 2 1.3c1.3 1.4 1.5 2 2.3 2h1.7c.5 0 .8 -.2 .6 -.7c-.1 -.5 -.7 -1.3 -1.5 -2.2c-.4 -.5 -1 -1.1 -1.2 -1.4c-.3 -.4 -.2 -.5 0 -.9c0 0 2.1 -3 2.3 -4c.1 -.4 0 -.7 -.6 -.7z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__content">
+      <div class="hero__left">
+        <h1 class="hero__title">Верните энергию, здоровье и лёгкость движений</h1>
+
+        <ul class="hero__benefits">
+          <li class="hero__benefit">
+<img src="images/Yin-yang.svg" alt="" class="hero__benefit-icon">
+            <span class="hero__benefit-text">Опытный сертифицированный инструктор</span>
+          </li>
+          <li class="hero__benefit">
+<img src="images/Yin-yang.svg" alt="" class="hero__benefit-icon">
+            <span class="hero__benefit-text">Для любого возраста и физической подготовки</span>
+          </li>
+          <li class="hero__benefit">
+<img src="images/Yin-yang.svg" alt="" class="hero__benefit-icon">
+            <span class="hero__benefit-text">Улучшение здоровья, снижение стресса, развитие гибкости</span>
+          </li>
+          <li class="hero__benefit">
+<img src="images/Yin-yang.svg" alt="" class="hero__benefit-icon">
+            <span class="hero__benefit-text">Удобное расписание и локация</span>
+          </li>
+          <li class="hero__benefit">
+<img src="images/Yin-yang.svg" alt="" class="hero__benefit-icon">
+            <span class="hero__benefit-text">Первая тренировка бесплатно</span>
+          </li>
+        </ul>
+
+        <div class="hero__cta">
+          <a href="#form" class="btn btn--primary">Записаться на первое занятие</a>
+          <span class="hero__cta-note">Первое занятие бесплатно</span>
+        </div>
+      </div>
+
+      <picture class="hero__picture">
+        <source media="(max-width: 768px)" srcset="images/Hero_IMG_SM.webp">
+        <source media="(max-width: 1280px)" srcset="images/Hero_IMG_MD.webp">
+        <img src="images/Hero_IMG_LG.webp" alt="" class="hero__image">
+      </picture>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 2 — «Вы замечаете это у себя?»
+       ============================================ -->
+  <section class="section section--ask">
+    <div class="container">
+      <h2>Вы замечаете это у себя?</h2>
+      <div class="ask__text">
+        <ul class="ask__list">
+          <li>Частая усталость и стресс не дают наслаждаться жизнью</li>
+          <li>Спина и суставы напоминают о себе всё чаще</li>
+          <li>Сон стал поверхностным, а пробуждение тяжёлым</li>
+          <li>Энергии хватает только на работу, а не на себя и семью</li>
+        </ul>
+        <p class="ask__cta">Откройте для себя древние практики укрепления здоровья и внутренней гармонии. Присоединитесь к пробному занятию с опытным инструктором</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 3 — ЦИГУН
+       ============================================ -->
+  <section class="section section--qigong" id="qigong">
+    <img src="images/3-Sym.svg" alt="" class="parallax-sym parallax-sym--3" aria-hidden="true" data-parallax-speed="0.35">
+    <div class="container">
+      <div class="section__header">
+        <h2 class="section__title">Цигун — энергия, дыхание и здоровье</h2>
+        <p class="text-body">Цигун — это древнекитайская гимнастика, которая сочетает дыхательные упражнения, плавные движения и медитацию.</p>
+      </div>
+
+      <div class="section__columns">
+        <div class="section__col">
+          <div>
+            <h3 class="h3">Эти практики:</h3>
+            <p class="text-body section__list">- Улучшают кровообращение и работу сердца
+- Укрепляют лёгкие и дыхательную систему
+- Снимают стресс и тревожность
+- Повышают иммунитет и жизненный тонус</p>
+          </div>
+          <p class="text-lead">В Китае цигун практикуют миллионы людей, включая пожилых — именно поэтому там так много долгожителей.</p>
+        </div>
+      </div>
+    </div>
+
+    <picture class="section__figure section__figure--qigong">
+      <source media="(max-width: 768px)" srcset="images/3_Hum_SM.webp">
+      <source media="(max-width: 1280px)" srcset="images/3_Hum_MD.webp">
+      <img src="images/3_Hum_LG.webp" alt="Цигун">
+    </picture>
+  </section>
+
+  <!-- ============================================
+       SECTION 4 — ТАЙЦЗИЦЮАНЬ
+       ============================================ -->
+  <section class="section section--taichi" id="taichi">
+    <img src="images/4-sym.svg" alt="" class="parallax-sym parallax-sym--4" aria-hidden="true" data-parallax-speed="0.35">
+    <div class="taichi__inner">
+      <div class="taichi__text">
+        <div class="section__header">
+          <h2 class="section__title">Тайцзицюань — боевое искусство долголетия</h2>
+          <p class="text-body">Тайцзицюань — это древнее внутреннее боевое искусство, которое сегодня практикуют в первую очередь ради здоровья</p>
+        </div>
+        <div>
+          <h3 class="h3">Это плавные движения в медленном ритме:</h3>
+          <p class="text-body section__list">- Улучшают координацию и равновесие
+- Развивают гибкость и силу без перегрузки
+- Снимают мышечные зажимы и улучшают осанку
+- Укрепляют нервную систему</p>
+        </div>
+        <p class="text-lead">Современные исследования показывают, что регулярные занятия Тайцзи снижают риск падений и травм у пожилых, укрепляют сердце и улучшают когнитивные функции.</p>
+      </div>
+    </div>
+
+    <picture class="section__figure section__figure--taichi">
+      <source media="(max-width: 768px)" srcset="images/4_Hum_SM.webp">
+      <source media="(max-width: 1280px)" srcset="images/4_Hum_MD.webp">
+      <img src="images/4_Hum_LG.webp" alt="Тайцзи">
+    </picture>
+  </section>
+
+  <!-- ============================================
+       SECTION 5 — ПОЧЕМУ ВО ВСЁМ МИРЕ
+       ============================================ -->
+  <section class="section section--world">
+    <div class="container">
+      <div class="world__row">
+        <div class="world__text">
+          <h2 class="world__title">Почему цигун и тайцзи выбирают во всём мире?</h2>
+          <ul class="text-body world__list">
+            <li>В Китае и Японии именно эти практики делают пенсионеров бодрыми и активными в 80–90 лет.</li>
+            <li>Им занимаются бизнесмены и знаменитости: Мэл Гибсон, Киллиан Мёрфи (актёры), Игги Поп, RZA (артисты), Руперт Мёрдок (медиамагнат), Дэвид Бэкхэм и многие миллионеры Кремниевой долины.</li>
+            <li>В 2017 году ЮНЕСКО внесло Тайцзицюань в список нематериального культурного наследия человечества.</li>
+            <li>Тайцзи входит в официальные программы здравоохранения Китая для профилактики болезней.</li>
+          </ul>
+        </div>
+        <picture class="world__picture">
+          <source media="(max-width: 768px)" srcset="images/5_IMG_SM.webp">
+          <source media="(max-width: 1280px)" srcset="images/5_IMG_MD.webp">
+          <img src="images/5_IMG_LG.webp" alt="" class="world__img">
+        </picture>
+      </div>
+      <p class="world__quote">То, что раньше было секретом восточных мастеров, сегодня доступно каждому.</p>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 6 — НАСТАВНИК
+       ============================================ -->
+  <section class="section section--mentor" id="mentor">
+    <img src="images/5_Sym.svg" alt="" class="parallax-sym parallax-sym--6" aria-hidden="true" data-parallax-speed="0.38">
+    <div class="container">
+      <div class="mentor__row">
+        <div class="mentor__text">
+          <div>
+            <span class="mentor__label">Ваш наставник</span>
+            <h2 class="mentor__name">Алексей Карпенков</h2>
+          </div>
+          <ul class="mentor__bio">
+            <li>Победитель чемпионата РБ по ушу 2026 года.</li>
+            <li>Чемпион кубка РБ по ушу 2025 года.</li>
+            <li>В 2022 году прошёл 2 ступени обучения по курсу цигун, авторской методике С. Суховея.</li>
+            <li>В 2025 и 2021 году успешно прошёл семинар у Джамала Ажигирея по тайцзи цюань стиля Ян и Чэнь.</li>
+            <li>С 1997 года является действительным тренером и судьёй Белорусской Федерации Ушу.</li>
+            <li>Имеет второе высшее образование по специальности «тренер по ушу».</li>
+            <li>Стаж занятий воинскими искусствами с 1992 года.</li>
+          </ul>
+
+          <div class="mentor__stats">
+            <div class="stat">
+              <span class="stat__num">15+</span>
+              <span class="stat__label">лет преподавания</span>
+            </div>
+            <div class="stat">
+              <span class="stat__num">20+</span>
+              <span class="stat__label">лет практики</span>
+            </div>
+            <div class="stat">
+              <span class="stat__num">300+</span>
+              <span class="stat__label">учеников</span>
+            </div>
+          </div>
+
+          <p class="mentor__final">Его ученики: студенты, врачи, предприниматели, пенсионеры — люди, которые хотят оставаться здоровыми и энергичными</p>
+        </div>
+      </div>
+    </div>
+
+    <picture class="mentor__picture">
+      <source media="(max-width: 768px)" srcset="images/6_Hum_SM.webp">
+      <!-- MD отдельного фото нет — на 769–1280px используем LG (размер почти не отличается) -->
+      <img src="images/6_Hum_LG.webp" alt="Алексей Карпенков" class="mentor__photo">
+    </picture>
+  </section>
+
+  <!-- ============================================
+       SECTION 7 — ФОРМАТЫ ЗАНЯТИЙ
+       ============================================ -->
+  <section class="section section--formats">
+    <div class="container">
+      <h2 class="h2">Занимайтесь так, как удобно вам</h2>
+      <div class="formats__row">
+        <article class="format">
+          <picture>
+            <source media="(max-width: 768px)" srcset="images/7_Icon-1_SM.webp">
+            <source media="(max-width: 1280px)" srcset="images/7_Icon-1_MD.webp">
+            <img src="images/7_Icon-1_LG.webp" alt="" class="format__icon">
+          </picture>
+          <h3 class="format__title">Индивидуально</h3>
+          <p class="format__desc">Внимание только вам, с учётом особенностей здоровья.</p>
+        </article>
+        <article class="format">
+          <picture>
+            <source media="(max-width: 768px)" srcset="images/7_Icon-2_SM.webp">
+            <source media="(max-width: 1280px)" srcset="images/7_Icon-2_MD.webp">
+            <img src="images/7_Icon-2_LG.webp" alt="" class="format__icon">
+          </picture>
+          <h3 class="format__title">Группы в Гомеле</h3>
+          <p class="format__desc">Живое общение, поддержка и энергия группы.</p>
+        </article>
+        <article class="format">
+          <picture>
+            <source media="(max-width: 768px)" srcset="images/7_Icon-3_SM.webp">
+            <source media="(max-width: 1280px)" srcset="images/7_Icon-3_MD.webp">
+            <img src="images/7_Icon-3_LG.webp" alt="" class="format__icon">
+          </picture>
+          <h3 class="format__title">Онлайн-занятия</h3>
+          <p class="format__desc">Из любой точки мира, достаточно телефона или ноутбука</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 8 — ФОРМА ЗАПИСИ
+       ============================================ -->
+  <section class="section section--form" id="form">
+    <div class="container">
+      <h2 class="form__title">Записаться на пробное занятие</h2>
+      <form class="form__row" id="contact-form">
+        <p class="form__caption">Оставьте свой контакт <br class="br-sm">и мы свяжемся с вами</p>
+        <div class="form__inputs">
+          <input type="text" name="name" placeholder="Татьяна" class="form__input" required>
+          <input type="tel" name="phone" placeholder="+375 29 800 70 90" class="form__input" required>
+          <button type="submit" class="btn btn--beige-form">Отправить</button>
+        </div>
+        <p class="form__msg" id="form-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 9 — СЛАЙДЕР ОТЗЫВОВ
+       ============================================ -->
+  <section class="section section--reviews" id="reviews">
+    <div class="container">
+      <picture class="reviews__bg-pic">
+        <source media="(max-width: 1280px)" srcset="images/9_Img_MD.webp">
+        <img src="images/9_Foto-top_LG.webp" alt="" class="reviews__bg">
+      </picture>
+      <h2 class="reviews__title">Что говорят ученики</h2>
+
+      <div class="reviews__slider" id="reviews-slider">
+        <div class="reviews__text">
+          <div class="reviews__header">
+            <span class="review__name">Григорий Лепсосенко</span>
+            <span class="review__age">65 лет</span>
+          </div>
+          <p class="review__text">Пришел заниматься когда было уже поздно. К тому моменту хирург поставил крест на моем крестце и я даже решил что это мой крест. Но как только я научился держать спину ровно, в пояснице как будто разжались тиски сжимавшие мой зад все эти годы бесконечных страданий. А вскоре и пришло понимание для чего он мне нужен. Бесконечно благодарен за пинок в новую жизнь!</p>
+          <button class="review__more" id="review-more" type="button">
+            <span class="review__more-text">Читать полностью</span>
+            <span class="review__more-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="reviews__images">
+          <img src="images/Kubyshkin.png" alt="Ученик клуба «Живая вода»" class="reviews__photo" id="review-photo">
+          <picture class="reviews__arrow-pic">
+            <source media="(max-width: 1280px)" srcset="images/9_Arrow-left_MD.webp">
+            <img src="images/9_Arrow-left_LG.webp" alt="Предыдущий" class="reviews__arrow reviews__arrow--prev" id="prev-review">
+          </picture>
+          <picture class="reviews__arrow-pic">
+            <source media="(max-width: 1280px)" srcset="images/9_Arrow-right_MD.webp">
+            <img src="images/9_Arrow-right_LG.webp" alt="Следующий" class="reviews__arrow reviews__arrow--next" id="next-review">
+          </picture>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 10 — FAQ
+       ============================================ -->
+  <section class="section section--faq" id="faq">
+    <div class="container">
+      <h2 class="faq__title">Частые вопросы</h2>
+      <div class="faq__list">
+        <div class="faq__item faq__item--open">
+          <button class="faq__header" type="button">
+            <span class="faq__q">С какого возраста можно заниматься?</span>
+            <span class="faq__chevron" aria-hidden="true"></span>
+          </button>
+          <div class="faq__answer">
+            <p class="faq__a">Заниматься можно в любом возрасте — было бы желание. Особенно полезны практики после 40 лет, когда меняется состояние организма и появляются первые недомогания. А для профилактики начинать лучше раньше — уже после 30.</p>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__header" type="button">
+            <span class="faq__q">Можно ли заниматься при проблемах со здоровьем?</span>
+            <span class="faq__chevron" aria-hidden="true"></span>
+          </button>
+          <div class="faq__answer">
+            <p class="faq__a">Всё индивидуально. Мы занимаемся профилактикой и укреплением организма, а не лечением острых симптомов. При серьёзных диагнозах или обострениях сначала проконсультируйтесь с врачом.</p>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__header" type="button">
+            <span class="faq__q">Что брать с собой?</span>
+            <span class="faq__chevron" aria-hidden="true"></span>
+          </button>
+          <div class="faq__answer">
+            <p class="faq__a">Свободную одежду, не стесняющую движений, и обувь на мягкой подошве — полиуретановой или резиновой. По желанию — воду или чай. Коврик приносить не нужно.</p>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__header" type="button">
+            <span class="faq__q">Чем отличается цигун от тайцзи?</span>
+            <span class="faq__chevron" aria-hidden="true"></span>
+          </button>
+          <div class="faq__answer">
+            <p class="faq__a">Цигун — это работа с внутренней энергией без боевого применения; он помогает, когда хронически не хватает сил и хорошего настроения. Тайцзицюань соединяет философию и движение с боевым применением: это наработка навыков и одновременно своего рода нейрогимнастика.</p>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__header" type="button">
+            <span class="faq__q">Сколько длится занятие?</span>
+            <span class="faq__chevron" aria-hidden="true"></span>
+          </button>
+          <div class="faq__answer">
+            <p class="faq__a">Стандартное занятие длится 60–90 минут. В него входят разминка и перерывы на отдых.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 11 — КАК ПРАКТИКИ ПОМОГАЮТ
+       ============================================ -->
+  <section class="section section--help">
+    <picture class="help__hum-pic">
+      <source media="(max-width: 768px)" srcset="images/11_Hum-left_SM.webp">
+      <source media="(max-width: 1280px)" srcset="images/11_Hum-left_MD.webp">
+      <img src="images/11_Hum-left_LG.webp" alt="" class="help__hum help__hum--left" aria-hidden="true">
+    </picture>
+    <picture class="help__hum-pic">
+      <source media="(max-width: 768px)" srcset="images/11_Hum-right_SM.webp">
+      <source media="(max-width: 1280px)" srcset="images/11_Hum-right_MD.webp">
+      <img src="images/11_Hum-right_LG.webp" alt="" class="help__hum help__hum--right" aria-hidden="true">
+    </picture>
+    <div class="container">
+      <h2 class="help__title">Как же эти практики могут помочь?</h2>
+      <div class="help__body">
+        <p class="help__text">Медленные движения обеспечивают динамическую растяжку мышц, удлиняя их волокна плавно без рывков, что открывает капилляры и улучшает приток крови с кислородом.
+
+Глубокое диафрагмальное дыхание увеличивает объём лёгких, насыщая кровь кислородом и способствуя расслаблению мышц на выдохе, расширяя сосуды для ускорения кровотока.
+
+Расслабление возникает за счёт низкого ритма движений, активирующего парасимпатическую нервную систему и снижающего уровень кортизола на 20–30%, устраняя мышечное напряжение без усилий.</p>
+        <p class="help__highlight">Начните, и уже через 3–5 занятий вы почувствуете результат.</p>
+      </div>
+
+      <div class="help__cta">
+        <a href="#form" class="btn btn--primary btn--primary-lg">Записаться</a>
+        <span class="help__note">Первое занятие в группе — бесплатно
+
+Индивидуальное занятие — со скидкой 50%</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="footer" id="footer">
+    <picture>
+      <source media="(max-width: 768px)" srcset="images/logo_SM.webp">
+      <source media="(max-width: 1280px)" srcset="images/logo_MD.webp">
+      <img src="images/logo_LG.webp" alt="Живая вода" class="footer__logo">
+    </picture>
+    <div class="footer__body">
+      <nav class="footer__nav">
+        <a href="#qigong" class="footer__link">Цигун</a>
+        <a href="#taichi" class="footer__link">Тайцзи</a>
+        <a href="#mentor" class="footer__link">О нас</a>
+        <a href="#reviews" class="footer__link">Отзывы</a>
+        <a href="#faq" class="footer__link">Частые вопросы</a>
+        <a href="#footer" class="footer__link">Контакты</a>
+      </nav>
+      <div class="footer__cta">
+        <a href="#form" class="btn btn--outline js-modal-open">Свяжитесь с нами</a>
+        <a href="tel:+375296489951" class="footer__phone">+375 29 648 99 51</a>
+        <div class="socials socials--footer">
+          <a href="https://www.instagram.com/jivaia_voda?igsh=MWx6Ymp1eGFkNTZxOA==" class="socials__link" aria-label="Instagram" target="_blank" rel="noopener">
+<svg class="socials__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.5" cy="7.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://t.me/+375296489951" class="socials__link" aria-label="Telegram" target="_blank" rel="noopener">
+<svg class="socials__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"/></svg>
+          </a>
+          <a href="https://vk.com/club235671812" class="socials__link" aria-label="VK" target="_blank" rel="noopener">
+<svg class="socials__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5h-1.7c-1.5 0 -1.9 .6 -2.4 1.7c-.7 1.6 -1.8 3.3 -2.3 3.3c-.3 0 -.6 -.3 -.6 -1v-3.5c0 -.5 -.2 -.5 -1 -.5h-3c-.6 0 -.9 .2 -.9 .5c0 .6 .9 .7 1 2.5v3c0 .7 -.1 .9 -.4 .9c-.7 0 -2 -1.8 -2.8 -3.9c-.2 -.5 -.3 -.9 -1.1 -.9h-1.7c-.5 0 -.8 .2 -.8 .6c0 .5 .6 3 3.3 6.3c1.8 2.2 4 3.4 6 3.4c1.2 0 1.4 -.3 1.4 -.8v-1.6c0 -.6 .1 -.7 .5 -.7c.3 0 .8 .2 2 1.3c1.3 1.4 1.5 2 2.3 2h1.7c.5 0 .8 -.2 .6 -.7c-.1 -.5 -.7 -1.3 -1.5 -2.2c-.4 -.5 -1 -1.1 -1.2 -1.4c-.3 -.4 -.2 -.5 0 -.9c0 0 2.1 -3 2.3 -4c.1 -.4 0 -.7 -.6 -.7z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================
+       МОДАЛКА «Связаться» — открывается кнопками .js-modal-open
+       ============================================ -->
+  <div class="modal" id="contact-modal" aria-hidden="true">
+    <div class="modal__overlay" data-modal-close></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal__close" type="button" aria-label="Закрыть" data-modal-close></button>
+      <h2 class="modal__title" id="modal-title">Свяжитесь с нами</h2>
+      <p class="modal__subtitle">Оставьте телефон — мы перезвоним и ответим на вопросы.</p>
+      <form class="modal__form" id="modal-form">
+        <input type="tel" name="phone" placeholder="+375 29 800 70 90" class="form__input modal__input" required>
+        <button type="submit" class="btn btn--beige-form">Отправить</button>
+        <p class="form__msg modal__msg" id="modal-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
