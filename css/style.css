@@ -1,4 +1,85 @@
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+input,
+textarea {
+  font: inherit;
+  border: none;
+  outline: none;
+  background: none;
+  color: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+@font-face {
+  font-family: 'Kereru';
+  src: url('../fonts/Kereru-Bold.woff2') format('woff2'),
+       url('../fonts/Kereru-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Open Sans';
+  src: url('../fonts/OpenSans-Regular.woff2') format('woff2'),
+       url('../fonts/OpenSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Open Sans';
+  src: url('../fonts/OpenSans-Bold.woff2') format('woff2'),
+       url('../fonts/OpenSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 html {
   font-size: calc(100vw / 1920 * 16);
 }
@@ -586,6 +667,7 @@ body {
 .hero__image {
   width: 100%;
   height: auto;
+  aspect-ratio: 646 / 587;
   max-height: 36.625rem;
   object-fit: cover;
   border-radius: 0.75rem;
@@ -794,6 +876,7 @@ body {
   width: 100%;
   max-width: 39.25rem;
   height: auto;
+  aspect-ratio: 628 / 635;
   object-fit: cover;
   border-radius: 0.75rem;
 }
@@ -917,6 +1000,7 @@ body {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 492 / 803;
 }
 
 .section--formats {
@@ -1337,7 +1421,7 @@ body {
 .faq__q {
   font-family: var(--font-body);
   font-weight: 600;
-  font-size: 1.125rem;
+  font-size: 1rem;
   color: var(--color-light-blue);
   flex: 1;
 }
@@ -1370,6 +1454,8 @@ body {
 }
 
 .faq__a {
+  font-family: var(--font-body);
+  font-weight: 600;
   font-size: 1rem;
   line-height: 1.6;
   color: var(--color-light-blue);
